@@ -13,7 +13,7 @@ public class ScannerUtils {
     public static  int capturarNumero(String mensaje){
         System.out.println(mensaje + ": ");
 
-        int dato = scanner.nextLine();
+        int dato = scanner.nextInt();
         scanner.nextLine();
         return dato;
     }
