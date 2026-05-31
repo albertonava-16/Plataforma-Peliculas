@@ -7,17 +7,29 @@ public class Pelicula {
     public String descripcion;
     public int duracion;
     public String genero;
-    //public int ano;
     public LocalDate fechaEstreno;
     public double calificacion;
     public boolean disponible;
 
+    public Pelicula (String titulo, int duracion, String genero){
+        this.titulo = titulo;
+        this.duracion = duracion;
+        this.genero = genero;
+        this.fechaEstreno = LocalDate.now();
+        this.disponible = true;
+    }
+
+    public Pelicula(String titulo, int duracion, String genero, double calificacion) {
+        this(titulo, duracion, genero);
+        this.calificar(calificacion);
+    }
+
     public void reproducir() {
-        System.out.println("Estoy reproduciendo " + titulo);
+        System.out.println("Reproduciendo: " + titulo);
     }
     public String obtenerFichaTecnica(){
         return titulo + " (" + fechaEstreno.getYear() + ")\n" + "Genero: " + genero +  "\n"
-        + "Calificación: " + calificacion + "/5";
+        + "Calificación: " + calificacion + "/5" + "\n" + "Duración: " + duracion + " minutos";
     }
 
     public void calificar(double calificacion){
@@ -27,9 +39,50 @@ public class Pelicula {
     }
 
     public boolean esPopular(){
-        return calificacion >= 4;
+                return calificacion >= 4;
     }
 
+    public String getTitulo() {
+        return titulo;
+    }
 
+    public String getDescripcion() {
+        return descripcion;
+    }
 
+    public int getDuracion() {
+        return duracion;
+    }
+
+    public String getGenero() {
+        return genero;
+    }
+
+    public LocalDate getFechaEstreno() {
+        return fechaEstreno;
+    }
+
+    public double getCalificacion() {
+        return calificacion;
+    }
+
+    public boolean isDisponible() {
+        return disponible;
+    }
+
+    public void setDescripcion(String descripcion) {
+        this.descripcion = descripcion;
+    }
+
+    public void setDuracion(int duracion) {
+        this.duracion = duracion;
+    }
+
+    public void setFechaEstreno(LocalDate fechaEstreno) {
+        this.fechaEstreno = fechaEstreno;
+    }
+
+    public void setDisponible(boolean disponible) {
+        this.disponible = disponible;
+    }
 }
